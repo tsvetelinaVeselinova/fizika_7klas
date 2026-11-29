@@ -1,343 +1,514 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Отражение и пречупване на светлината</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отражение и пречупване на светлината</title>
+<style>
+  :root {
+    --gray-1: #c9ced4;
+    --gray-2: #e6e9ed;
+    --gray-3: #aeb5bd;
+    --blue-bg: #e3f2fd;
+    --blue-card: #f4faff;
+    --blue-1: #4a90e2;
+    --blue-2: #2c5282;
+    --blue-3: #bbdefb;
+    --ray: #e8890c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            background-color: #ffffff;
-            color: #333;
-        }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background: var(--gray-1);
+    color: #2b3440;
+  }
 
-        .container {
-            display: flex;
-            min-height: 100vh;
-            max-width: 1200px;
-            margin: 0 auto;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-        }
+  .container {
+    display: flex;
+    min-height: 100vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    box-shadow: 0 0 24px rgba(0,0,0,.18);
+  }
 
-        /* Странични вертикални полета с градиент */
-        .sidebar {
-            width: 200px;
-            background: linear-gradient(135deg, #f0f0f0 0%, #ffffff 50%, #e0e0e0 100%);
-            padding: 20px;
-            border-right: 1px solid #ddd;
-        }
+  /* Сиви странични полета */
+  .sidebar {
+    width: 270px;
+    flex-shrink: 0;
+    padding: 20px 16px;
+    background: linear-gradient(180deg, var(--gray-2) 0%, var(--gray-1) 55%, var(--gray-3) 100%);
+    border-right: 2px solid var(--gray-3);
+  }
+  .sidebar.right {
+    border-right: none;
+    border-left: 2px solid var(--gray-3);
+  }
 
-        .sidebar.right {
-            border-right: none;
-            border-left: 1px solid #ddd;
-            background: linear-gradient(225deg, #f0f0f0 0%, #ffffff 50%, #e0e0e0 100%);
-        }
+  /* Светлосин център */
+  .main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+    background: var(--blue-bg);
+  }
 
-        .main-content {
-            flex: 1;
-            padding: 20px;
-            background-color: #ffffff;
-        }
+  .title {
+    text-align: center;
+    color: var(--blue-2);
+    font-size: 2em;
+    margin-bottom: 24px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,.1);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .75; } }
 
-        /* Заглавие */
-        .title {
-            text-align: center;
-            color: #2c5282;
-            font-size: 2em;
-            margin-bottom: 30px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-            animation: blink 2s infinite;
-        }
+  .navigation {
+    background: linear-gradient(90deg, #5aa0ea, #357abd);
+    color: #fff;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+  .navigation a {
+    color: #fff; text-decoration: none;
+    margin: 0 6px; padding: 8px 14px; border-radius: 4px;
+    display: inline-block; transition: background-color .3s;
+  }
+  .navigation a:hover { background: rgba(255,255,255,.25); }
 
-        @keyframes blink {
-            0%, 50%, 100% { opacity: 1; }
-            25%, 75% { opacity: 0.7; }
-        }
+  .definition-box, .mirage-info {
+    background: rgba(255,255,255,.75);
+    border: 2px solid var(--gray-3);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  }
+  .definition-box h3, .mirage-info h3 {
+    color: var(--blue-2);
+    margin: 4px 0 8px;
+    font-size: 1.05em;
+  }
+  .definition-box h3:not(:first-child) { margin-top: 16px; }
+  .definition-box p, .mirage-info p { font-size: .93em; margin-bottom: 8px; }
+  .mirage-info h4 { color: var(--blue-2); margin: 14px 0 6px; font-size: 1em; }
+  .definition-box img {
+    width: 100%; height: auto;
+    border: 3px solid var(--gray-3);
+    border-radius: 8px; margin: 8px 0;
+  }
 
-        /* Навигация */
-        .navigation {
-            background: linear-gradient(90deg, #4a90e2, #357abd);
-            color: white;
-            padding: 15px;
-            text-align: center;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
+  .humor-section {
+    background: var(--blue-bg);
+    border: 2px solid var(--blue-3);
+    border-radius: 10px;
+    padding: 12px; margin-top: 14px; text-align: center;
+  }
+  .humor-section h3 { color: var(--blue-1); margin-bottom: 6px; }
 
-        .navigation a {
-            color: white;
-            text-decoration: none;
-            margin: 0 10px;
-            padding: 8px 15px;
-            border-radius: 4px;
-            transition: background-color 0.3s;
-        }
+  /* Анимации */
+  .anim-section {
+    background: var(--blue-card);
+    border: 2px solid var(--blue-3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .anim-section > h2 {
+    color: var(--blue-2);
+    border-bottom: 3px solid var(--blue-1);
+    padding-bottom: 8px; margin-bottom: 18px;
+  }
+  .anim-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .anim-card {
+    background: #fff;
+    border: 2px solid var(--gray-3);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  }
+  .anim-card.wide { grid-column: 1 / -1; }
+  .anim-card h3 { color: var(--blue-2); margin-bottom: 8px; }
+  .anim-card svg { width: 100%; height: auto; display: block; border-radius: 8px; background: #f2f9ff; }
+  .controls { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .93em; }
+  .controls input[type=range] { flex: 1; min-width: 140px; accent-color: var(--blue-1); }
+  .controls select, .controls button {
+    padding: 5px 10px; border-radius: 6px; border: 1px solid var(--gray-3);
+    background: var(--gray-2); cursor: pointer; font: inherit;
+  }
+  .controls button:hover { background: var(--blue-3); }
+  .readout {
+    margin-top: 8px; padding: 8px 12px;
+    background: var(--blue-bg); border-left: 4px solid var(--blue-1);
+    border-radius: 4px; font-size: .93em;
+  }
 
-        .navigation a:hover {
-            background-color: rgba(255,255,255,0.2);
-        }
+  /* SVG стилове */
+  .ray { stroke: var(--ray); stroke-width: 3.5; fill: none; stroke-linecap: round;
+         stroke-dasharray: 10 8; animation: flow .9s linear infinite; }
+  .ray.faint { opacity: .35; }
+  .ray.slow { animation-duration: 1.6s; }
+  @keyframes flow { to { stroke-dashoffset: -18; } }
+  .normal { stroke: #667; stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .lbl { font-size: 13px; fill: #2c5282; font-family: inherit; }
+  .lbl.small { font-size: 11px; }
+  .shimmer { animation: shimmer 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  .shimmer.d2 { animation-delay: .8s; }
+  .shimmer.d3 { animation-delay: 1.6s; }
+  @keyframes shimmer {
+    0%,100% { opacity: .15; transform: scaleX(1); }
+    50% { opacity: .6; transform: scaleX(1.12); }
+  }
+  .heat { animation: heat 2s ease-in-out infinite; }
+  @keyframes heat { 0%,100% { opacity: .25; } 50% { opacity: .55; } }
 
-        /* Дефиниции в страничното поле */
-        .definition-box {
-            background: rgba(255,255,255,0.8);
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
+  /* Тест */
+  .test-section {
+    background: var(--blue-card);
+    border: 2px solid var(--blue-3);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .test-section h1 {
+    color: var(--blue-2);
+    border-bottom: 3px solid var(--blue-1);
+    padding-bottom: 10px; margin-bottom: 20px;
+  }
+  .test-section > img {
+    display: block; max-width: 100%; height: auto;
+    margin: 0 auto 18px;
+    border: 3px solid var(--gray-3); border-radius: 8px;
+  }
+  .question {
+    background: #fff;
+    padding: 14px; margin-bottom: 14px;
+    border-radius: 8px;
+    border-left: 4px solid var(--blue-1);
+    box-shadow: 0 2px 5px rgba(0,0,0,.06);
+  }
+  .question b { color: var(--blue-2); font-size: 1.05em; }
 
-        .definition-box h3 {
-            color: #2c5282;
-            margin-bottom: 10px;
-            font-size: 1.1em;
-        }
+  .footer-navigation {
+    background: var(--gray-2);
+    padding: 14px; text-align: center;
+    border-top: 2px solid var(--gray-3);
+    border-radius: 8px;
+  }
+  .footer-navigation a {
+    color: var(--blue-2); text-decoration: none;
+    margin: 0 6px; padding: 5px 10px; border-radius: 4px;
+    display: inline-block; transition: all .3s;
+  }
+  .footer-navigation a:hover { background: var(--blue-1); color: #fff; }
 
-        .definition-box img {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin: 10px 0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        }
-
-        /* Тест секция */
-        .test-section {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 25px;
-            margin-bottom: 20px;
-        }
-
-        .test-section h1 {
-            color: #2c5282;
-            border-bottom: 3px solid #4a90e2;
-            padding-bottom: 10px;
-            margin-bottom: 25px;
-        }
-
-        .question {
-            background: white;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #4a90e2;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        .question b {
-            color: #2c5282;
-            font-size: 1.1em;
-        }
-
-        .question br + a,
-        .question br + b {
-            margin-top: 8px;
-            display: inline-block;
-        }
-
-        /* Информационна кутия за миражи */
-        .mirage-info {
-            background: linear-gradient(135deg, #fff7e6, #ffe4b3);
-            border: 2px solid #f4a460;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        .mirage-info h3 {
-            color: #d2691e;
-            margin-bottom: 10px;
-        }
-
-        .mirage-info h5 {
-            color: #8b4513;
-            font-style: italic;
-            margin: 10px 0;
-        }
-
-        /* Хумор секция */
-        .humor-section {
-            background: linear-gradient(135deg, #e6f3ff, #b3d9ff);
-            border: 2px solid #87ceeb;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 15px;
-            text-align: center;
-        }
-
-        .humor-section h3 {
-            color: #4682b4;
-            margin-bottom: 10px;
-        }
-
-        /* Подвал навигация */
-        .footer-navigation {
-            background: #f8f9fa;
-            padding: 15px;
-            text-align: center;
-            border-top: 2px solid #dee2e6;
-            border-radius: 0 0 8px 8px;
-        }
-
-        .footer-navigation a {
-            color: #4a90e2;
-            text-decoration: none;
-            margin: 0 8px;
-            padding: 5px 10px;
-            border-radius: 4px;
-            transition: all 0.3s;
-        }
-
-        .footer-navigation a:hover {
-            background-color: #4a90e2;
-            color: white;
-        }
-
-        /* Responsive дизайн */
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-            }
-            
-            .sidebar {
-                width: 100%;
-                order: 2;
-            }
-            
-            .main-content {
-                order: 1;
-            }
-        }
-    </style>
+  @media (max-width: 900px) {
+    .container { flex-direction: column; }
+    .sidebar { width: 100%; border: none; order: 2; }
+    .main-content { order: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ray, .shimmer, .heat, .title { animation: none; }
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <!-- Лява странична лента -->
-        <div class="sidebar">
-            <div class="definition-box">
-                <h3>Отражение</h3>
-                <p>Промяната в посоката на разпространение на светлината, когато тя срещне границата между две среди и се върне в pierwszата.</p>
-                <p><strong>Законът за отражение:</strong> ъгълът на падане е равен на ъгъла на отражение.</p>
-                
-                <h3>Пречупване на светлината</h3>
-                <p>Промяната в посоката на разпространение на светлината, когато тя премине от една в друга прозрачна среда.</p>
-                <img src ="129[1].jpg"  width="394" border="4" height="292"> 
-                
-                <h3>Пълно вътрешно отражение</h3>
-                <p>Явление, при което срещайки граничната повърхност между две прозрачни среди, светлината не навлиза във втората среда, а напълно се отразява в първата.</p>
-                <p><em>(това явление се наблюдава само, ако първата среда е оптически по-плътна от втората)</em></p>
-            </div>
-        </div>
+<div class="container">
 
-        <!-- Основно съдържание -->
-        <div class="main-content">
-            <h1 class="title">Отражение и пречупване на светлината</h1>
-            
-            <div class="navigation">
-                <a href="zad56.html">Начална страница</a> |
-                <a href="Upr1.html">Начало</a>
-<a href="zad63.html" onclick="alert('Справочник')">Справочник</a>
-<a href="zad54.html" onclick="alert('Речник')">Речник</a>
-            </div>
+  <!-- Лява странична лента -->
+  <div class="sidebar">
+    <div class="definition-box">
+      <h3>Отражение на светлината</h3>
+      <p>Отражение на светлината е явление, при което светлината, срещайки границата между две среди, се връща обратно в първата среда.</p>
+      <p>Закон за отражението: Ъгълът на падане е равен на ъгъла на отражение.</p>
+<p>.</p>
+      <h3>Пречупване на светлината</h3>
+      <p>Пречупване на светлината е явление, при което се променя посоката на разпространение на светлината при преминаването ѝ от една прозрачна среда в друга.</p>
+      <img src="129[1].jpg" width="394" height="292" alt="Пречупване на светлината">
+<p>.</p>
+      <h3>Пълно вътрешно отражение</h3>
+      <p>Пълно вътрешно отражение е явление, при което светлината, достигайки границата между две прозрачни среди, не преминава във втората среда, а се отразява изцяло обратно в първата.</p>
+      <p><em>Това явление се наблюдава само когато светлината преминава от оптически по-плътна към оптически по-рядка среда.</em></p>
+<p>.</p>
+ <h3>Какво представляват миражите?</h3>
+ <img src="484[2].jpg" width="394" height="292" alt="Пречупване на светлината">
 
-            <div class="test-section">
-                <h1>Тест № 17</h1>
-
-                <div class="question">
-                    <b>Зад.1. Коя от изброените среди е оптически по-рядка от стъклото?</b><br><br>
-                    а) рубин;<br>
-                    б) диамант;<br>
-                    в) вода.
-                </div>
-
-                <div class="question">
-                    <b>Зад.2. Ако отразеният лъч е перпендикулярен на падащия, колко градуса е ъгълът на падане?</b><br><br>
-                    а) 90°<br>
-                    б) 0°<br>
-                    в) 45°<br>
-                    г) 30°
-                </div>
-
-                <div class="question">
-                    <b>Зад.3. Отразеният лъч е перпендикулярен на граничната повърхност, когато ъгълът на падане е:</b><br><br>
-                    а) 90°<br>
-                    б) 45°<br>
-                    в) 0°<br>
-                    г) 30°
-                </div>
-
-                <div class="question">
-                    <b>Зад.4. Зависи ли ъгълът на отражение от оптичната плътност на средите, на чиито повърхности протича отражението? Обосновете отговора си.</b>
-                </div>
-
-                <div class="question">
-                    <b>Зад.5. Светлинен лъч навлиза от диамант във вода. Кое твърдение е вярно?</b><br><br>
-                    а) ъгълът на падане е по-голям от ъгъла на пречупване;<br>
-                    б) ъгълът на падане е по-малък от ъгъла на пречупване;<br>
-                    в) ъгълът на падане е равен на ъгъла на пречупване.
-                </div>
-
-                <div class="question">
-                    <b>Зад.6. Като се опитваме да докоснем морското дъно установяваме, че то е по-дълбоко отколкото изглежда. Причината за това е:</b><br><br>
-                    а) отражението на светлината;<br>
-                    б) пречупване на светлината на границата въздух-вода;<br>
-                    в) пречупване на светлината на границата вода-въздух.
-                </div>
-
-                <div class="question">
-                    <b>Зад.7. Под какъв ъгъл са поставени плоските огледала в перископа спрямо кутията и как са разположени едно спрямо друго?</b><br><br>
-                    а) 30° и са перпендикулярни;<br>
-                    б) 45° и са успоредни;<br>
-                    в) 90° и са успоредни;<br>
-                    г) 45° и са перпендикулярни.<a href="zad54.html" onclick="alert('Речник')">Речник</a>
-                </div>
-            </div>
-
-            <div class="footer-navigation">
-                <a href="zad56.html">Начална страница</a> |
-                <a href="zad4.html">Предишен</a> |  
-                <a href="zad50.html">Упътване</a> |
-                <a href="zad52.html">Ключ</a> |
-                <a href="zad64.html">Следващ</a>
-            </div>
-        </div>
-
-        <!-- Дясна странична лента -->
-        <div class="sidebar right">
-            <div class="mirage-info">
-                <h3>Какво представляват миражите?</h3>
-                <p>Те се обясняват с явлението пълно вътрешно отражение.</p>
-                <p>Слънчевите лъчи навлизат от оптически по-плътния по-горен въздушен слой в оптически по-редкия (той е по-рядък, защото e в близост до пустинните пясъци и се е нагрял, и разширил т.е. има по-малка плътност).</p>
-                
-                <div style="width: 100%; height: 120px; background: linear-gradient(180deg, #87ceeb, #f4a460); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin: 15px 0;">
-                   <img src ="484[2].jpg" align="left" width="194" border="7" height="192"> .
-                </div>
-<p> .
-</p>
-
-<p> .
-</p>
-                <h5>Защо в горещ летен ден асфалта пред нас изглежда мокър?<br>Мокър ли е в действителност?</h5>
-                <p>Обяснението на тази оптична измама е същото като обяснението за миражите.</p>
-            </div>
-
-<p> .
-</p>
-            <div class="humor-section">
-                <h3>Ученически хумор</h3>
-                <p>Закон за отражение на светлината<br>- Лъчът се разпространява със закон</p>
-            </div>
-        </div>
+      <p>Миражите са оптични явления, които се обясняват с пречупването и пълното вътрешно отражение на светлината в слоеве въздух с различна температура и оптична плътност.</p>
+      <p>Слънчевите лъчи преминават от оптически по-плътния горен въздушен слой към оптически по-рядък долен слой.</p>
+      <p>Въздухът близо до нагрятата земна повърхност е по-топъл, разширява се и има по-малка плътност.</p>
+      <p>Поради това светлината се пречупва, а при определени условия се наблюдава пълно вътрешно отражение.</p>
+      <p>Така до окото на наблюдателя достига светлина, която създава впечатление за отражение на небето или за наличие на вода върху земната повърхност.</p>
+<p>.</p>
+      <h4>Защо в горещ летен ден асфалтът пред нас изглежда мокър? Мокър ли е в действителност?</h4>
+      <p>Не, асфалтът не е мокър. Това е оптична измама, която се обяснява по същия начин като миражите.</p>
+      <p>Светлината се пречупва и отразява в нагретите въздушни слоеве близо до асфалта,
+ поради което виждаме изображение на небето, което създава впечатление за мокра повърхност.</p>
+    <p>.</p>
+      <div class="humor-section">
+        <h3>Ученически хумор</h3>
+        <p>Закон за отражение на светлината<br>- Лъчът се разпространява със закон</p>
+      </div>
     </div>
+     </div>
+
+  <!-- Основно съдържание -->
+  <div class="main-content">
+    <h1 class="title">Отражение и пречупване на светлината</h1>
+
+    <div class="navigation">
+      <a href="zad56.html">Начална страница</a> |
+      <a href="Upr1.html">Начало</a> |
+      <a href="zad63.html" onclick="alert('Справочник')">Справочник</a> |
+      <a href="zad54.html" onclick="alert('Речник')">Речник</a>
+    </div>
+
+    <!-- Анимации -->
+    <div class="anim-section">
+      <h2>Анимации</h2>
+      <div class="anim-grid">
+
+        <!-- Отражение -->
+        <div class="anim-card">
+          <h3>Отражение на светлината</h3>
+          <svg viewBox="0 0 400 260" role="img" aria-label="Анимация на отражение от огледало">
+            <rect x="30" y="200" width="340" height="14" rx="3" fill="#aeb5bd"/>
+            <rect x="30" y="200" width="340" height="4" fill="#dfe4e9"/>
+            <line class="normal" x1="200" y1="40" x2="200" y2="200"/>
+            <line id="rf-inc" class="ray" x1="0" y1="0" x2="0" y2="0"/>
+            <line id="rf-ref" class="ray" x1="0" y1="0" x2="0" y2="0"/>
+            <circle cx="200" cy="200" r="5" fill="#2c5282"/>
+            <text class="lbl" x="206" y="52">нормала</text>
+            <text class="lbl" id="rf-t1" x="70" y="60">падащ лъч</text>
+            <text class="lbl" id="rf-t2" x="270" y="60">отразен лъч</text>
+            <text class="lbl small" x="40" y="236">огледало</text>
+          </svg>
+          <div class="controls">
+            <label for="rf-angle">Ъгъл на падане:</label>
+            <input type="range" id="rf-angle" min="0" max="80" value="40">
+          </div>
+          <div class="readout" id="rf-out"></div>
+        </div>
+
+        <!-- Пречупване -->
+        <div class="anim-card">
+          <h3>Пречупване и пълно вътрешно отражение</h3>
+          <svg viewBox="0 0 400 260" role="img" aria-label="Анимация на пречупване на границата въздух-стъкло">
+            <rect x="0" y="130" width="400" height="130" fill="#bbdefb"/>
+            <rect x="0" y="130" width="400" height="130" fill="url(#glassShine)" opacity=".5"/>
+            <defs>
+              <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="130" x2="400" y2="130" stroke="#667" stroke-width="2"/>
+            <line class="normal" x1="200" y1="10" x2="200" y2="250"/>
+            <line id="rr-refl" class="ray faint" x1="0" y1="0" x2="0" y2="0"/>
+            <line id="rr-inc" class="ray" x1="0" y1="0" x2="0" y2="0"/>
+            <line id="rr-refr" class="ray" x1="0" y1="0" x2="0" y2="0"/>
+            <circle cx="200" cy="130" r="5" fill="#2c5282"/>
+            <text class="lbl" x="10" y="24">Въздух (n = 1)</text>
+            <text class="lbl" x="10" y="250">Стъкло (n = 1,5)</text>
+          </svg>
+          <div class="controls">
+            <select id="rr-mode" aria-label="Посока на лъча">
+              <option value="in">Въздух → стъкло</option>
+              <option value="out">Стъкло → въздух</option>
+            </select>
+            <input type="range" id="rr-angle" min="0" max="85" value="40" aria-label="Ъгъл на падане">
+          </div>
+          <div class="readout" id="rr-out"></div>
+        </div>
+
+        <!-- Мираж -->
+        <div class="anim-card wide">
+          <h3>Мираж – защо асфалтът изглежда мокър</h3>
+          <svg viewBox="0 0 600 290" role="img" aria-label="Анимация на мираж над нагрят асфалт">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7ec0f5"/>
+                <stop offset="1" stop-color="#d6ecfb"/>
+              </linearGradient>
+              <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffd9a0" stop-opacity="0"/>
+                <stop offset="1" stop-color="#ff9a3c" stop-opacity=".55"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="600" height="232" fill="url(#sky)"/>
+            <rect x="0" y="130" width="600" height="102" fill="url(#hot)" class="heat"/>
+            <!-- пътна повърхност -->
+            <rect x="0" y="232" width="600" height="58" fill="#5b6168"/>
+            <rect x="0" y="232" width="600" height="4" fill="#3c4147"/>
+            <!-- блясък като вода -->
+            <ellipse class="shimmer" cx="260" cy="244" rx="110" ry="5" fill="#cfe9ff"/>
+            <ellipse class="shimmer d2" cx="270" cy="256" rx="80" ry="3.5" fill="#e6f4ff"/>
+            <ellipse class="shimmer d3" cx="250" cy="267" rx="55" ry="2.5" fill="#ffffff"/>
+            <!-- слънце -->
+            <circle cx="500" cy="48" r="22" fill="#ffd54a"/>
+            <circle cx="500" cy="48" r="32" fill="#ffd54a" opacity=".3" class="heat"/>
+            <!-- наблюдател -->
+            <circle cx="62" cy="172" r="9" fill="#2c5282"/>
+            <rect x="57" y="181" width="10" height="51" rx="3" fill="#2c5282"/>
+            <!-- лъч -->
+            <path id="mirage-path" class="ray slow"
+                  d="M495,62 C420,170 340,226 262,228 C190,230 120,206 70,176"/>
+            <circle r="6" fill="#fff" stroke="var(--ray)" stroke-width="3">
+              <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+                <mpath href="#mirage-path"/>
+              </animateMotion>
+            </circle>
+            <!-- привиден образ -->
+            <line x1="70" y1="176" x2="186" y2="232" stroke="#667" stroke-width="1.6" stroke-dasharray="5 5"/>
+            <line x1="186" y1="232" x2="232" y2="254" stroke="#667" stroke-width="1.6" stroke-dasharray="2 5"/>
+            <!-- етикети на слоевете -->
+            <text class="lbl" x="150" y="40">студен въздух – по-плътен</text>
+            <text class="lbl" x="390" y="204" style="fill:#a34f00">топъл въздух – по-рядък</text>
+            <text class="lbl" x="20" y="152">наблюдател</text>
+            <text class="lbl small" x="300" y="282" style="fill:#fff">привидно „локва вода“</text>
+            <text class="lbl small" x="440" y="26">Слънце / небе</text>
+          </svg>
+          <div class="readout">
+            Лъчът върви от по-плътния студен въздух към по-рядкия топъл въздух край асфалта. Постепенно се пречупва все повече и накрая се отразява обратно нагоре (пълно вътрешно отражение). Окото вижда образ на небето „под“ земята и си мисли, че там има вода.
+        </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Тест -->
+    <div class="test-section">
+      <h1>Тест № 17</h1>
+      
+
+      <div class="question">
+        <b>Зад.1. Коя от изброените среди е оптически по-рядка от стъклото?</b><br><br>
+        а) рубин;<br>
+        б) диамант;<br>
+        в) вода.
+      </div>
+
+      <div class="question">
+        <b>Зад.2. Ако отразеният лъч е перпендикулярен на падащия, колко градуса е ъгълът на падане?</b><br><br>
+        а) 90°<br>
+        б) 0°<br>
+        в) 45°<br>
+        г) 30°
+      </div>
+
+      <div class="question">
+        <b>Зад.3. Отразеният лъч е перпендикулярен на граничната повърхност, когато ъгълът на падане е:</b><br><br>
+        а) 90°<br>
+        б) 45°<br>
+        в) 0°<br>
+        г) 30°
+      </div>
+
+      <div class="question">
+        <b>Зад.4. Зависи ли ъгълът на отражение от оптичната плътност на средата? Обосновете отговора си.</b>
+      </div>
+
+      <div class="question">
+        <b>Зад.5. Светлинен лъч навлиза от диамант във вода. Кое твърдение е вярно?</b><br><br>
+        а) ъгълът на падане е по-голям от ъгъла на пречупване;<br>
+        б) ъгълът на падане е по-малък от ъгъла на пречупване;<br>
+        в) ъгълът на падане е равен на ъгъла на пречупване.
+      </div>
+
+      <div class="question">
+        <b>Зад.6. Като се опитваме да докоснем морското дъно установяваме, че то е по-дълбоко отколкото изглежда. Причината за това е:</b><br><br>
+        а) отражението на светлината;<br>
+        б) пречупване на светлината на границата въздух-вода;<br>
+        в) пречупване на светлината на границата вода-въздух.
+      </div>
+
+      <div class="question">
+        <b>Зад.7. Под какъв ъгъл са поставени плоските огледала в перископа спрямо кутията и как са разположени едно спрямо друго?</b><br><br>
+        а) 30° и са перпендикулярни;<br>
+        б) 45° и са успоредни;<br>
+        в) 90° и са успоредни;<br>
+        г) 45° и са перпендикулярни.
+        <a href="zad54.html" onclick="alert('Речник')">Речник</a>
+      </div>
+    </div>
+
+    <div class="footer-navigation">
+      <a href="zad56.html">Начална страница</a> |
+      <a href="zad4.html">Предишен</a> |
+      <a href="zad50.html">Упътване</a> |
+      <a href="zad52.html">Ключ</a> |
+      <a href="zad64.html">Следващ</a>
+    </div>
+  </div>
+
+ 
+
+</div>
+
+<script>
+(function () {
+  var rad = Math.PI / 180;
+  function setLine(el, x1, y1, x2, y2) {
+    el.setAttribute('x1', x1); el.setAttribute('y1', y1);
+    el.setAttribute('x2', x2); el.setAttribute('y2', y2);
+  }
+  function f1(v) { return (Math.round(v * 10) / 10).toString().replace('.', ','); }
+
+  /* Отражение */
+  var rfA = document.getElementById('rf-angle');
+  var rfInc = document.getElementById('rf-inc');
+  var rfRef = document.getElementById('rf-ref');
+  var rfOut = document.getElementById('rf-out');
+  function updReflection() {
+    var a = +rfA.value, t = a * rad, L = 140, cx = 200, cy = 200;
+    var dx = L * Math.sin(t), dy = L * Math.cos(t);
+    setLine(rfInc, cx - dx, cy - dy, cx, cy);
+    setLine(rfRef, cx, cy, cx + dx, cy - dy);
+    rfOut.textContent = 'Ъгъл на падане = ' + a + '°, ъгъл на отражение = ' + a + '° (равни по закона за отражението).';
+  }
+  rfA.addEventListener('input', updReflection);
+  updReflection();
+
+  /* Пречупване */
+  var rrA = document.getElementById('rr-angle');
+  var rrM = document.getElementById('rr-mode');
+  var rrInc = document.getElementById('rr-inc');
+  var rrRefr = document.getElementById('rr-refr');
+  var rrRefl = document.getElementById('rr-refl');
+  var rrOut = document.getElementById('rr-out');
+  function updRefraction() {
+    var a = +rrA.value, t = a * rad, L = 110, cx = 200, cy = 130;
+    var inGlass = rrM.value === 'out';
+    var n1 = inGlass ? 1.5 : 1, n2 = inGlass ? 1 : 1.5;
+    var s = inGlass ? 1 : -1; /* -1: лъчът идва отгоре, +1: отдолу */
+    var sinp = n1 * Math.sin(t) / n2;
+    var tir = sinp > 1;
+    setLine(rrInc, cx - L * Math.sin(t), cy + s * L * Math.cos(t), cx, cy);
+    setLine(rrRefl, cx, cy, cx + L * Math.sin(t), cy + s * L * Math.cos(t));
+    rrRefl.style.opacity = tir ? 1 : 0.35;
+    if (tir) {
+      rrRefr.style.display = 'none';
+      rrOut.textContent = 'Ъгъл на падане ' + a + '° е по-голям от граничния (≈ 41,8°): няма пречупен лъч – пълно вътрешно отражение.';
+    } else {
+      var p = Math.asin(sinp);
+      rrRefr.style.display = '';
+      setLine(rrRefr, cx, cy, cx + L * Math.sin(p), cy - s * L * Math.cos(p));
+      var b = p / rad;
+      rrOut.textContent = 'Ъгъл на падане = ' + a + '°, ъгъл на пречупване = ' + f1(b) + '° ' +
+        (inGlass ? '(от по-плътна към по-рядка среда лъчът се отклонява от нормалата).'
+                 : '(от по-рядка към по-плътна среда лъчът се доближава до нормалата).');
+    }
+  }
+  rrA.addEventListener('input', updRefraction);
+  rrM.addEventListener('change', updRefraction);
+  updRefraction();
+})();
+</script>
 </body>
 </html>
