@@ -1,413 +1,453 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-  <meta charset="UTF-8">
-  <title>Анимиран GIF със CSS</title>
-  <style>
-    @keyframes moveRight {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(300px);
-      }
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Слънчева система</title>
+<style>
+  :root { --img: 180px; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; padding: 0; background-color: #eeccff; line-height: 1.6;
+  }
+  h1 {
+    text-align: center; color: #2c3e50; font-size: 2.5em; margin: 20px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,.1);
+  }
 
-    .sun-gif {
-      width: 128px;
-      animation: moveRight 3s ease-in-out infinite alternate;
-    }
-  </style>
-</head>
+  /* ---------- Навигация ---------- */
+  .navigation {
+    background: #34495e; color: #fff; padding: 15px; text-align: center;
+    border-radius: 8px; margin: 20px auto; max-width: 1400px;
+  }
+  .navigation a {
+    color: #6cc0ff; text-decoration: none; margin: 0 10px; padding: 5px 10px;
+    border-radius: 4px; transition: background-color .3s;
+  }
+  .navigation a:hover { background-color: #2c3e50; }
 
-</html><!DOCTYPE html>
-<html lang="bg">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Слънчева система</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #eeccff;
-            line-height: 1.6;
-        }
+  /* ---------- Симетричен грид: равни странични колони ---------- */
+  .main-container {
+    display: grid; grid-template-columns: 300px 1fr 300px; gap: 20px;
+    max-width: 1400px; margin: 0 auto; padding: 20px; align-items: start;
+  }
+  .sidebar {
+    background: linear-gradient(135deg,#f5f5f5 0%,#d3d3d3 50%,#fff 100%);
+    border: 1px solid #ccc; border-radius: 10px; padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,.1);
+  }
+  .sidebar h2 {
+    color: #2c3e50; font-size: 1.2em; margin: 0 0 15px;
+    border-bottom: 2px solid #3498db; padding-bottom: 5px; text-align: center;
+  }
+  .sidebar ul { padding-left: 20px; }
 
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin: 20px 0;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-        }
+  .content {
+    background: #fff; border-radius: 10px; padding: 30px;
+    box-shadow: 0 4px 8px rgba(0,0,0,.1);
+  }
 
-        .main-container {
-            display: flex;
-            max-width: 1400px;
-            margin: 0 auto;
-            gap: 20px;
-            padding: 20px;
-        }
+  /* ---------- Карти на планетите ---------- */
+  .planet-info {
+    background: #fff; border: 1px solid #ddd; border-radius: 8px;
+    margin: 15px 0; padding: 15px; text-align: center; overflow: hidden;
+  }
+  .planet-info p, .planet-info .text { text-align: left; margin: 8px 0 0; font-size: .95em; }
+  .planet-name { font-size: 1.2em; font-weight: bold; color: #2c3e50; margin: 8px 0; }
+  .temperature { color: #e74c3c; font-weight: bold; }
 
-        .sidebar {
-            width: 300px;
-            background: linear-gradient(135deg, #f5f5f5 0%, #d3d3d3 50%, #ffffff 100%);
-            border: 1px solid #ccc;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
+  /* еднакви рамки за всички изображения на планетите */
+  .pic {
+    width: var(--img); height: var(--img); margin: 0 auto 10px;
+    border-radius: 50%; overflow: hidden; border: 3px solid #34495e;
+    background: #000; position: relative;
+  }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-        .sidebar h2 {
-            color: #2c3e50;
-            font-size: 1.3em;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 5px;
-        }
+  /* ---------- Тест ---------- */
+  .test-section h1 { color: #e74c3c; font-size: 2em; margin: 0 0 20px; }
+  .question {
+    background: #f8f9fa; border-left: 4px solid #3498db; padding: 15px;
+    margin: 16px 0; border-radius: 0 8px 8px 0;
+  }
+  .question b { color: #2c3e50; display: block; margin-bottom: 10px; }
+  .options { margin-left: 20px; }
 
-        .sidebar img {
-            width: 100%;
-            max-width: 200px;
-            height: auto;
-            border: 3px solid #34495e;
-            border-radius: 8px;
-            margin: 10px 0;
-            display: block;
-        }
+  /* ---------- Комети / астероиди / метеорити – 3 равни колони ---------- */
+  .comets-asteroids {
+    background: #ecf0f1; border-radius: 10px; padding: 20px; margin: 30px 0 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .space-card { text-align: center; }
+  .space-card .frame {
+    width: 100%; aspect-ratio: 5/4; border: 4px solid #34495e; border-radius: 8px;
+    overflow: hidden; position: relative; background: #000;
+  }
+  .space-card .frame > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .space-card h3 { margin: 10px 0 4px; color: #2c3e50; }
+  .space-card p { text-align: left; font-size: .9em; margin: 0; }
 
-        .content {
-            flex: 1;
-            background: #ffffff;
-            border-radius: 10px;
-            padding: 30px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
+  /* ---------- Долен ред – 3 равни карти ---------- */
+  .bottom-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    max-width: 1400px; margin: 0 auto; padding: 0 20px 20px;
+  }
+  .bottom-row .planet-info { margin: 0; background: linear-gradient(135deg,#f5f5f5,#fff); }
 
-        .test-section h1 {
-            color: #e74c3c;
-            font-size: 2em;
-            margin-bottom: 30px;
-        }
+  /* ======================================================
+     АНИМАЦИИ
+     ====================================================== */
 
-        .question {
-            background: #f8f9fa;
-            border-left: 4px solid #3498db;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 8px 8px 0;
-        }
+  /* --- Земя: въртене + Луна по орбита --- */
+  .earth-stage {
+    width: 100%; max-width: 240px; aspect-ratio: 1; margin: 0 auto 10px; position: relative;
+  }
+  .earth-stage .pic {
+    position: absolute; inset: 20%; width: auto; height: auto; margin: 0;
+    box-shadow: 0 0 24px rgba(80,160,255,.7), inset -14px -10px 24px rgba(0,0,0,.55);
+  }
+  .earth-stage .pic img { animation: spin 40s linear infinite; transform-origin: center; }
+  .orbit {
+    position: absolute; inset: 0; border: 1px dashed rgba(52,73,94,.45);
+    border-radius: 50%; animation: spin 14s linear infinite;
+  }
+  .orbit .moon {
+    position: absolute; top: -14px; left: calc(50% - 14px); width: 28px; height: 28px;
+    border-radius: 50%; border: 2px solid #34495e; object-fit: cover;
+    animation: spin-rev 14s linear infinite;
+  }
 
-        .question b {
-            color: #2c3e50;
-            display: block;
-            margin-bottom: 10px;
-        }
+  /* --- Сатурн с пръстен --- */
+  .saturn-stage {
+    width: var(--img); height: var(--img); margin: 0 auto 10px; position: relative;
+    animation: float 5s ease-in-out infinite;
+  }
+  .saturn-stage > img {
+    width: 62%; height: 62%; object-fit: cover; border-radius: 50%;
+    position: absolute; top: 19%; left: 19%; border: 2px solid #34495e;
+  }
+  .ring-tilt {
+    position: absolute; left: 50%; top: 50%; width: 230px; height: 56px;
+    margin: -28px 0 0 -115px; transform: rotate(-20deg); pointer-events: none;
+  }
+  .ring-tilt .ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 4px solid rgba(230,190,110,.85);
+    box-shadow: 0 0 12px rgba(255,210,120,.9), inset 0 0 10px rgba(255,210,120,.6);
+    animation: glow 3s ease-in-out infinite;
+  }
+  .ring-tilt .ring.inner { inset: 9px 18px; border-width: 2px; border-color: rgba(200,160,90,.7); animation-delay: -1.5s; }
+  .ring-tilt i {
+    position: absolute; left: 0; top: 0; width: 6px; height: 6px; border-radius: 50%;
+    background: #fff3c4; box-shadow: 0 0 6px #ffd27a;
+    offset-path: path("M 0 28 a 115 28 0 1 0 230 0 a 115 28 0 1 0 -230 0");
+    offset-rotate: 0deg; animation: orbit-path 7s linear infinite;
+  }
+  .ring-tilt i:nth-child(3) { animation-delay: -1.2s; }
+  .ring-tilt i:nth-child(4) { animation-delay: -2.4s; width: 4px; height: 4px; }
+  .ring-tilt i:nth-child(5) { animation-delay: -3.6s; }
+  .ring-tilt i:nth-child(6) { animation-delay: -4.8s; width: 4px; height: 4px; }
+  .ring-tilt i:nth-child(7) { animation-delay: -6s; }
 
-        .options {
-            margin-left: 20px;
-        }
+  /* --- Метеоритен дъжд --- */
+  .streak {
+    position: absolute; top: -25%; left: var(--l); width: 2px; height: 70px;
+    background: linear-gradient(to bottom, transparent, #fff 80%, #ffe9a8);
+    border-radius: 2px; box-shadow: 0 0 6px 1px rgba(255,230,160,.8);
+    transform: rotate(35deg); opacity: 0;
+    animation: fall var(--t) linear infinite var(--d);
+  }
 
-        .comets-asteroids {
-            background: #ecf0f1;
-            border-radius: 10px;
-            padding: 20px;
-            margin: 30px 0;
-        }
+  /* --- Марсоход --- */
+  .rover-section { margin-top: 30px; text-align: center; }
+  .mars-strip {
+    position: relative; height: 210px; border-radius: 10px; overflow: hidden;
+    border: 4px solid #34495e;
+    background: linear-gradient(to bottom, #2b1a2e 0%, #8a4b3a 55%, #c1663f 55%, #a4502f 100%);
+  }
+  .mars-strip .sun {
+    position: absolute; top: 18px; right: 40px; width: 36px; height: 36px; border-radius: 50%;
+    background: #ffe9b0; box-shadow: 0 0 30px 10px rgba(255,220,150,.5);
+  }
+  .mars-strip .ground {
+    position: absolute; left: 0; bottom: 0; width: 200%; height: 45%;
+    background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 14px, transparent 14px 60px);
+    animation: ground 6s linear infinite;
+  }
+  .rover {
+    position: absolute; bottom: 14px; left: 0; height: 130px;
+    animation: drive 16s ease-in-out infinite;
+  }
+  .rover img { height: 100%; width: auto; display: block; animation: bob .6s ease-in-out infinite; }
+  .rover-caption { margin-top: 8px; font-weight: bold; color: #2c3e50; }
 
-        .comets-asteroids table {
-            width: 100%;
-            border-collapse: collapse;
-        }
+  /* --- Общи keyframes --- */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes spin-rev { to { transform: rotate(-360deg); } }
+  @keyframes float { 0%,100% { transform: translateY(-5px); } 50% { transform: translateY(5px); } }
+  @keyframes glow { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+  @keyframes orbit-path { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  @keyframes fall {
+    0%   { transform: translate(0,0) rotate(35deg); opacity: 0; }
+    10%  { opacity: 1; }
+    70%  { opacity: 1; }
+    100% { transform: translate(-380px,540px) rotate(35deg); opacity: 0; }
+  }
+  @keyframes ground { to { transform: translateX(-50%); } }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  @keyframes drive {
+    0%   { left: 2%;  transform: scaleX(1); }
+    46%  { left: calc(98% - 170px); transform: scaleX(1); }
+    50%  { left: calc(98% - 170px); transform: scaleX(-1); }
+    96%  { left: 2%;  transform: scaleX(-1); }
+    100% { left: 2%;  transform: scaleX(1); }
+  }
 
-        .comets-asteroids td {
-            padding: 15px;
-            vertical-align: top;
-        }
-
-        .comets-asteroids img {
-            width: 120px;
-            height: 180px;
-            object-fit: cover;
-            border: 3px solid #34495e;
-            border-radius: 8px;
-            margin-right: 15px;
-        }
-
-        .navigation {
-            background: #34495e;
-            color: white;
-            padding: 15px;
-            text-align: center;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-
-        .navigation a {
-            color: #3498db;
-            text-decoration: none;
-            margin: 0 10px;
-            padding: 5px 10px;
-            border-radius: 4px;
-            transition: background-color 0.3s;
-        }
-
-        .navigation a:hover {
-            background-color: #2c3e50;
-        }
-
-        .planet-info {
-            background: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            margin: 15px 0;
-            overflow: hidden;
-        }
-
-        .planet-info td {
-            padding: 15px;
-        }
-
-        .temperature {
-            color: #e74c3c;
-            font-weight: bold;
-        }
-
-        .planet-name {
-            font-size: 1.2em;
-            font-weight: bold;
-            color: #2c3e50;
-            margin-top: 10px;
-        }
-
-        @media (max-width: 768px) {
-            .main-container {
-                flex-direction: column;
-            }
-            
-            .sidebar {
-                width: 100%;
-            }
-        }
-    </style>
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+  }
+  @media (max-width: 1000px) {
+    .main-container { grid-template-columns: 1fr; }
+    .bottom-row, .comets-asteroids { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
-    <h1>Слънчева система</h1>
+  <h1>Слънчева система</h1>
+
+  <div class="navigation">
+    <a href="zad32.html">История на физиката</a> |
+    <a href="zad60.html">Речник</a> |
+    <a href="Upr1.html">Начало</a>
+  </div>
+
+  <div class="main-container">
+
+    <!-- ===== Ляво: планети от земен тип ===== -->
+    <div class="sidebar">
+      <h2>Планетите от земен тип: Меркурий, Венера, Земя, Марс</h2>
+      <p>Тези планети имат твърда скалиста повърхност и сравнително голяма средна плътност.</p>
+      <p><strong>Общи характеристики:</strong></p>
+      <ul>
+        <li>Средна плътност – около 5 g/cm³.</li>
+        <li>Малък брой естествени спътници – общо 3: Луната на Земята, Фобос и Деймос на Марс.</li>
+        <li>По-малки размери в сравнение с планетите гиганти.</li>
+        <li>По-бавно околоосно въртене в сравнение с планетите гиганти.</li>
+        <li>Земята се върти най-бързо около оста си от четирите планети.</li>
+      </ul>
+
+      <div class="planet-info">
+        <div class="pic"><img src="7779.jpg" alt="Меркурий"></div>
+        <div class="planet-name">Меркурий</div>
+        <div class="text">
+          Най-близката до Слънцето планета.<br>
+          Температура: <span class="temperature">от -180°C до +430°C</span><br>
+          Практически няма атмосфера, която да задържа топлината.<br>
+          Планетата Меркурий на фона на Слънцето.
+        </div>
+      </div>
+
+      <div class="planet-info">
+        <div class="pic"><img src="105[1].jpg" alt="Венера"></div>
+        <div class="planet-name">Венера</div>
+        <div class="text">
+          Температура на повърхността – около +465°C.<br>
+          Най-горещата планета в Слънчевата система.<br>
+          Високата температура се дължи на силния парников ефект, предизвикан от гъстата атмосфера, съставена предимно от въглероден диоксид.
+        </div>
+      </div>
+
+      <div class="planet-info">
+        <!-- Анимирана Земя с Луна по орбита -->
+        <div class="earth-stage">
+          <div class="orbit"><img class="moon" src="7788.jpg" alt="Луна"></div>
+          <div class="pic"><img src="121[1].jpg" alt="Земя"></div>
+        </div>
+        <div class="planet-name">Земя и Луна</div>
+        <div class="text">
+          Единствената известна планета с живот.<br>
+          Има един естествен спътник – Луната.<br>
+          Средната температура на повърхността е около +15°C.
+        </div>
+      </div>
+
+      <div class="planet-info">
+        <div class="pic"><img src="104[1].jpg" alt="Марс"></div>
+        <div class="planet-name">Марс</div>
+        <div class="text">
+          Нарича се Червената планета заради червеникавия цвят на повърхността си.<br>
+          Древните римляни я нарекли на бога на войната Марс.<br>
+          Има два естествени спътника – Фобос и Деймос.<br>
+          Имената им означават съответно „страх“ и „ужас“. В древногръцката митология те са свързани с бог Арес (римския Марс).
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Център ===== -->
+    <div class="content">
+      <div class="test-section">
+        <h1>Тест №26</h1>
+
+        <div class="question">
+          <b>Зад.1. Кои сили определят движението на небесните тела в Слънчевата система?</b>
+          <div class="options">а) електрични<br>б) ядрени<br>в) гравитационни<br>г) магнитни</div>
+        </div>
+
+        <div class="question">
+          <b>Зад.2. Коя от планетите няма атмосфера?</b>
+          <div class="options">а) Земя<br>б) Венера<br>в) Меркурий<br>г) Юпитер</div>
+        </div>
+
+        <div class="question">
+          <b>Зад.3. Къде е разположен астероидният пояс?</b>
+          <div class="options">а) между Земята и Марс<br>б) между Венера и Земята<br>в) между Юпитер и Сатурн<br>г) между Марс и Юпитер</div>
+        </div>
+
+        <div class="question">
+          <b>Зад.4. Каква е разликата между метеор и метеорит?</b>
+          <div class="options">
+            а) Различават се по химичния си състав.<br>
+            б) Различават се само по размерите си.<br>
+            в) Метеорът е светлинно явление, а метеоритът е небесно тяло, достигнало земната повърхност.<br>
+            г) Няма разлика.
+          </div>
+        </div>
+
+        <div class="question">
+          <b>Зад.5. Коя от изброените планети НЕ е от земната група?</b>
+          <div class="options">а) Венера<br>б) Меркурий<br>в) Уран<br>г) Марс</div>
+        </div>
+
+        <div class="question">
+          <b>Зад.6. Коя планета няма твърда повърхност?</b>
+          <div class="options">а) Меркурий<br>б) Юпитер<br>в) Земя<br>г) Марс</div>
+        </div>
+
+        <div class="question">
+          <b>Зад.7. Коя планета има най-висока температура на повърхността?</b>
+          <div class="options">а) Меркурий<br>б) Венера<br>в) Земя<br>г) Сатурн</div>
+        </div>
+
+        <div class="question">
+          <b>Зад.8. Кое небесно тяло се нарича двойна планета джудже заедно със своя спътник Харон?</b>
+          <div class="options">а) Земя<br>б) Марс<br>в) Плутон<br>г) Сатурн</div>
+        </div>
+      </div>
+
+      <!-- Комети, астероиди, метеоритен дъжд (3 равни колони) -->
+      <div class="comets-asteroids">
+        <div class="space-card">
+          <div class="frame"><img src="984[1].jpg" alt="Комета"></div>
+          <h3>Опашати звезди – комети</h3>
+          <p>Кометите са небесни тела, съставени предимно от лед, прах и скални частици. Те се движат по силно удължени орбити около Слънцето и идват от далечните области на Слънчевата система. Когато кометата се приближи до Слънцето, ледът на повърхността ѝ започва да се превръща директно в газ. Така се образуват облак от газ и прах, наречен кома, и опашка.</p>
+        </div>
+
+        <div class="space-card">
+          <div class="frame"><img src="985[1].jpg" alt="Астероиди"></div>
+          <h3>Астероиди</h3>
+          <p>Астероидите са малки небесни тела, изградени предимно от скали и метали. Повечето от тях се намират в областта между Марс и Юпитер, наречена Астероиден пояс.</p>
+        </div>
+
+        <div class="space-card">
+          <!-- Анимиран метеоритен дъжд -->
+          <div class="frame">
+            <img src="10001.jpg" alt="Метеоритен дъжд">
+            <span class="streak" style="--l:100%; --t:2.4s; --d:0s"></span>
+            <span class="streak" style="--l:85%;  --t:3.1s; --d:.7s"></span>
+            <span class="streak" style="--l:70%;  --t:2.2s; --d:1.5s"></span>
+            <span class="streak" style="--l:55%;  --t:2.8s; --d:.3s"></span>
+            <span class="streak" style="--l:40%;  --t:3.4s; --d:1.9s"></span>
+            <span class="streak" style="--l:95%;  --t:2.6s; --d:2.4s"></span>
+            <span class="streak" style="--l:78%;  --t:3.0s; --d:3s"></span>
+            <span class="streak" style="--l:62%;  --t:2.3s; --d:1.1s"></span>
+            <span class="streak" style="--l:48%;  --t:2.9s; --d:2.7s"></span>
+            <span class="streak" style="--l:30%;  --t:3.2s; --d:.9s"></span>
+          </div>
+          <h3>Метеоритен дъжд</h3>
+          <p>Когато Земята премине през облак от прах и отломки, те изгарят в атмосферата и се виждат като светещи следи – метеори.</p>
+        </div>
+      </div>
+
+      <!-- Анимиран марсоход -->
+      <div class="rover-section">
+        <div class="mars-strip">
+          <div class="sun"></div>
+          <div class="ground"></div>
+          <div class="rover"><img src="7778.jpg" alt="Марсоход"></div>
+        </div>
+        <div class="rover-caption">Марсоход – роботизирана машина за изследване на повърхността на Марс</div>
+      </div>
+    </div>
+ 
+    <!-- ===== Дясно: планети гиганти ===== -->
+    <div class="sidebar">
+      <h2>Планетите гиганти: Юпитер, Сатурн, Уран и Нептун</h2>
+      <p>Тези планети имат:</p>
+      <ul>
+        <li>Малка плътност (около 1 g/cm³)</li>
+        <li>Бързо околоосно въртене (10 часа)</li>
+        <li>Ниска температура (под -100°C)</li>
+        <li>Много спътници и пръстени</li>
+      </ul>
+
+      <div class="planet-info">
+        <div class="pic"><img src="106[1].jpg" alt="Юпитер"></div>
+        <div class="planet-name">Юпитер</div>
+        <p>Най-голямата планета от Слънчевата система.</p>
+      </div>
+
+      <div class="planet-info">
+        <!-- Анимиран Сатурн с пръстен -->
+        <div class="saturn-stage">
+          <img src="103[1].jpg" alt="Сатурн">
+          <div class="ring-tilt">
+            <div class="ring"></div><div class="ring inner"></div>
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="planet-name">Сатурн</div>
+        <p>С най-ясно изразени пръстени.</p>
+      </div>
+
+      <div class="planet-info">
+        <div class="pic"><img src="108[1].jpg" alt="Уран"></div>
+        <div class="planet-name">Уран</div>
+      </div>
+
+      <div class="planet-info">
+        <div class="pic"><img src="109[1].jpg" alt="Нептун"></div>
+        <div class="planet-name">Нептун</div>
+      </div>
     
-    <div class="navigation">
-        <a href="zad32.html">История на физиката</a> |
-        <a href="zad60.html">Речник</a> |
-        <a href="Upr1.html">Начало</a>
+ 
+
+  
+  
+    <div class="planet-info">
+      <div class="pic"><img src="109.jpg" alt="Плутон"></div>
+      <div class="planet-name">Плутон</div>
+      <p>Планета джудже, която заедно със спътника си Харон образува двойна система.</p>
     </div>
 
-    <div class="main-container">
-        <!-- Лява странична лента - Планети от земен тип -->
-        <div class="sidebar">
-            <h2>Планетите от земен тип: Меркурий, Венера, Земя, Марс</h2>
-            <p>Тези планети имат малко спътници: общо 3 (Луна, Деймос и Фобос). Те имат сравнително висока температура:</p>
-           <p><strong>Характеристики:</strong></p>
-            <ul>
-                <li>Плътност: около 5 g/cm³</li>
-                <li>Бавно въртене около осите си</li>
-                <li>Най-бързо се върти Земята</li>
-            </ul> 
-            <div class="planet-info">
-                <img src="7779.jpg" alt="Меркурий">
-              
-                <p>Температура: <span class="temperature">от -180°C до +430°C</span></p>
-                <p>Планетата Меркурий  на фона на Слънцето</p>
-            </div>
-
-            <div class="planet-info">
-                <img src="105[1].jpg" alt="Венера">
-                <div class="planet-name">Венера</div>
-                <p>Температура: <span class="temperature">470°C</span> (поради парниковия ефект)</p>
-                <p>Венера е на разстояние два пъти по-голямо отколкото Меркурий спрямо Слънцето, а има близо три пъти по-висока температура. Защо?</p>
-            
-
-        </div>
-
-            <div class="planet-info"> <img src="121[1].jpg" alt="Земя"> 
-                <div class="planet-name">Земя и Луна</div>
-               <img src="7788.jpg" alt="Луна">
- <p>Средна температура на Земята: <span class="temperature">10-13°C</span></p>
-            </div>
-
-            <div class="planet-info">
-                <img src="104[1].jpg" alt="Марс">
-                <div class="planet-name">Марс</div>
-                <p>Планетата Марс изглежда като червена звезда, затова древните хора са я нарекли на бога на войната.</p>
-                <p>Нейните два спътника Деймос и Фобос (страх и ужас) са наречени на синовете на бога на войната.</p>
-                <img src="7778.jpg" alt="Марсоход">
-                <div class="planet-name">Марсоход</div>
-            </div>
-
-            
-        </div>
-
-        <!-- Централно съдържание -->
-        <div class="content">
-            <div class="test-section">
-                <h1>Тест №26</h1>
-
-                <div class="question">
-                    <b>Зад.1. Кои сили определят движението на небесните тела в Слънчевата система?</b>
-                    <div class="options">
-                        а) електрични<br>
-                        б) ядрени<br>
-                        в) гравитационни<br>
-                        г) магнитни
-                    </div>
-                </div>
-
-                <div class="question">
-                    <b>Зад.2. Коя от планетите няма атмосфера?</b>
-                    <div class="options">
-                        а) Земя<br>
-                        б) Венера<br>
-                        в) Меркурий<br>
-                        г) Юпитер
-                    </div>
-                </div>
-
-                <div class="question">
-                    <b>Зад.3. Къде е разположен астероидният пояс?</b>
-                    <div class="options">
-                        а) между Земята и Марс<br>
-                        б) между Венера и Земята<br>
-                        в) между Юпитер и Сатурн<br>
-                        г) между Марс и Юпитер
-                    </div>
-                </div>
-
-                <div class="question">
-                    <b>Зад.4. Каква е разликата между метеорите и метеоритите?</b>
-                    <div class="options">
-                        а) в химичния състав<br>
-                        б) в размерите<br>
-                        в) едните светят, другите - не<br>
-                        г) няма разлика
-                    </div>
-                </div>
-
-                <div class="question">
-                    <b>Зад.5. Коя от изброените планети не е от земната група?</b>
-                    <div class="options">
-                        а) Венера<br>
-                        б) Меркурий<br>
-                        в) Уран<br>
-                        г) Марс
-                    </div>
-                </div>
-
-                <div class="question">
-                    <b>Зад.6. Коя планета няма твърда повърхност?</b>
-                    <div class="options">
-                        а) Меркурий<br>
-                        б) Юпитер<br>
-                        в) Земя<br>
-                        г) Марс
-                    </div>
-                </div>
-
-                <div class="question">
-                    <b>Зад.7. Коя планета има най-висока температура?</b>
-                    <div class="options">
-                        а) Меркурий<br>
-                        б) Венера<br>
-                        в) Земя<br>
-                        г) Сатурн
-                    </div>
-                </div>
-
-                <div class="question">
-                    <b>Зад.8. Коя планета се нарича двойна и защо?</b>
-                    <div class="options">
-                        а) Земя<br>
-                        б) Марс<br>
-                        в) Плутон<br>
-                        г) Сатурн
-                    </div>
-                </div>
-            </div>
-
-            <div class="comets-asteroids">
-                
-                   
-                        <img src="984[1].jpg" width="350" border="7"height="210">
-                       
-                            <h3>Опашати звезди - комети</h3>
-                            <p>Те представляват безформени големи късове лед, примесен с прах и чакъл. Те идват от далечните външни райони на Слънчевата система и обикалят около Слънцето. Когато наближат Слънцето, ледът на кометата започва да се изпарява. Образува се облак от газ и прах, който прилича на опашка и се носи на хиляди километри в пространството след тях.</p>
-                     
-                    
-                        <img src="985[1].jpg" width="350" border="7"height="210">
-                        
-                            <h3>Астероиди</h3>
-                            <p>Астероидите са големи космически тела (в сравнение с метеорите и метеоритите), изградени от скали. Повечето астероиди се намират в района между Марс и Юпитер, наречен Астероиден пояс.</p>
-                        
-                    
-                
-            </div>
-        </div>
-
-        <!-- Дясна странична лента - Планети гиганти -->
-        <div class="sidebar">
-            <h2>Планетите гиганти: Юпитер, Сатурн, Уран и Нептун</h2>
-            <p>Тези планети имат:</p>
-            <ul>
-                <li>Малка плътност (около 1 g/cm³)</li>
-                <li>Бързо околоосно въртене (10 часа)</li>
-                <li>Ниска температура (под -100°C)</li>
-                <li>Много спътници и пръстени</li>
-            </ul>
-
-            <div class="planet-info">
-                <img src="106[1].jpg" alt="Юпитер">
-                <div class="planet-name">Юпитер</div>
-                <p>Най-голямата планета от Слънчевата система</p>
-            </div>
-
-            <div class="planet-info">
-                <img src="103[1].jpg" alt="Сатурн">
-                <div class="planet-name">Сатурн</div>
-                <p>С най-ясно изразени пръстени</p>
-            </div>
-
-            <div class="planet-info">
-                <img src="108[1].jpg" alt="Уран">
-                <div class="planet-name">Уран</div>
-            </div>
-
-            <div class="planet-info">
-                <img src="109[1].jpg" alt="Нептун">
-                <div class="planet-name">Нептун</div>
-            </div>
- <div class="planet-info">
-                <img src="109.jpg" alt="Плутон">
-                <div class="planet-name">Плутон</div>
-            </div>
-
- <div class="planet-info">
-                <img src="122[1].jpg" alt="Слънчева система">
-                <div class="planet-name">Слънчева система</div>
-                <p>Се състои от 8 планети и три планети джуджета: Церера, Плутон, Ерида; спътниците на планетите и малки тела (метеори, метеорити, астероиди и комети)</p>
-            </div>
-            <div class="planet-info">
-                <img src="7787.png" alt="Изкуствени спътници">
-                <div class="planet-name">Изкуствен спътник</div>
-                
-            </div>
-        </div>
+    <div class="planet-info">
+      <div class="pic"><img src="122[1].jpg" alt="Слънчева система"></div>
+      <div class="planet-name">Слънчева система</div>
+      <p>Състои се от 8 планети и три планети джуджета: Церера, Плутон, Ерида; спътниците на планетите и малки тела (метеори, метеорити, астероиди и комети).</p>
     </div>
 
-    <div class="navigation">
-        <a href="zad62.html">Начална страница</a> |
-        <a href="zad40.html">Предишен урок</a> |
-        <a href="zad51.html">Упътване</a> |
-        <a href="zad68.html">Ключ</a> |
-        <a href="zad42.html">Следващ</a>
+    <div class="planet-info">
+      <div class="pic"><img src="7787.png" alt="Изкуствени спътници"></div>
+      <div class="planet-name">Изкуствен спътник</div>
     </div>
+  </div>
+<div class="navigation">
+    <a href="zad62.html">Начална страница</a> |
+    <a href="zad40.html">Предишен урок</a> |
+    <a href="zad51.html">Упътване</a> |
+    <a href="zad68.html">Ключ</a> |
+    <a href="zad42.html">Следващ</a>
+  </div>
+ 
 </body>
 </html>
