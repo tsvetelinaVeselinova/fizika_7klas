@@ -1,4 +1,4 @@
-+<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bg">
 <head>
     <meta charset="UTF-8">
@@ -8,74 +8,189 @@
         body {
             margin: 0;
             padding: 0;
-            background: linear-gradient(135deg, #eeccff, #f0d7ff);
+            background: linear-gradient(135deg, #eeccff, #f0d7ff, #e6d4ff, #f0d7ff);
+            background-size: 300% 300%;
+            animation: bgFlow 18s ease-in-out infinite;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
+        @keyframes bgFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* ===== ЗАГЛАВИЕ СЪС ЗВЕЗДНО НЕБЕ ===== */
         .header {
+            position: relative;
+            overflow: hidden;
             text-align: center;
-            padding: 20px;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #1e1b4b, #4338ca, #7c3aed);
+            background-size: 200% 200%;
+            animation: bgFlow 12s ease-in-out infinite;
             color: white;
             margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
 
         .header h1 {
+            position: relative;
+            z-index: 2;
             margin: 0;
             font-size: 2.5em;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: titleIn 1.2s cubic-bezier(.2,.9,.3,1.2) both, titleGlow 3s ease-in-out 1.2s infinite;
         }
 
+        @keyframes titleIn {
+            from { opacity: 0; transform: translateY(-40px) scale(.8); letter-spacing: 12px; }
+            to { opacity: 1; transform: none; letter-spacing: normal; }
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 8px rgba(255,255,255,.4), 2px 2px 4px rgba(0,0,0,.3); }
+            50% { text-shadow: 0 0 25px rgba(253,224,71,.95), 0 0 45px rgba(253,224,71,.5); }
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--d, 3s) ease-in-out var(--delay, 0s) infinite;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: .15; transform: scale(.6); }
+            50% { opacity: 1; transform: scale(1.4); box-shadow: 0 0 8px #fff; }
+        }
+
+        .shooting-star {
+            position: absolute;
+            top: 10%;
+            left: -10%;
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #fff);
+            border-radius: 2px;
+            transform: rotate(20deg);
+            opacity: 0;
+            z-index: 1;
+            animation: shoot 6s ease-in infinite;
+        }
+
+        .shooting-star:nth-of-type(2) { top: 40%; animation-delay: 3s; animation-duration: 8s; }
+
+        @keyframes shoot {
+            0% { opacity: 0; transform: translate(0, 0) rotate(20deg); }
+            5% { opacity: 1; }
+            20% { opacity: 0; transform: translate(130vw, 50px) rotate(20deg); }
+            100% { opacity: 0; transform: translate(130vw, 50px) rotate(20deg); }
+        }
+
+        .header-sun {
+            position: absolute;
+            right: 6%;
+            top: 50%;
+            width: 70px;
+            height: 70px;
+            margin-top: -35px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff7ae 0%, #fde047 40%, #f59e0b 75%, transparent 76%);
+            box-shadow: 0 0 40px 15px rgba(253,224,71,.6);
+            animation: sunPulse 3s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .header-sun::before {
+            content: "";
+            position: absolute;
+            inset: -22px;
+            border-radius: 50%;
+            background: repeating-conic-gradient(rgba(253,224,71,.8) 0 6deg, transparent 6deg 30deg);
+            -webkit-mask: radial-gradient(circle, transparent 44%, #000 46%, #000 60%, transparent 62%);
+            mask: radial-gradient(circle, transparent 44%, #000 46%, #000 60%, transparent 62%);
+            animation: spin 14s linear infinite;
+        }
+
+        @keyframes sunPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 40px 15px rgba(253,224,71,.6); }
+            50% { transform: scale(1.12); box-shadow: 0 0 60px 25px rgba(253,224,71,.8); }
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== НАВИГАЦИЯ ===== */
         .navigation {
             text-align: center;
             padding: 15px;
             background: rgba(238, 238, 238, 0.8);
             margin-bottom: 20px;
+            animation: fadeDown .8s ease .3s both;
         }
 
-        .navigation a {
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .navigation a, .footer-links a {
+            position: relative;
+            display: inline-block;
             color: #4f46e5;
             text-decoration: none;
             margin: 0 10px;
             font-weight: 500;
-            transition: color 0.3s ease;
+            transition: color 0.3s ease, transform .3s ease;
         }
 
-        .navigation a:hover {
+        .navigation a::after, .footer-links a::after {
+            content: "";
+            position: absolute;
+            left: 0; bottom: -2px;
+            width: 100%; height: 2px;
+            background: #7c3aed;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .35s ease;
+        }
+
+        .navigation a:hover, .footer-links a:hover {
             color: #7c3aed;
-            text-decoration: underline;
+            transform: translateY(-3px);
         }
 
+        .navigation a:hover::after, .footer-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* ===== РАЗПОЛОЖЕНИЕ ===== */
         .main-container {
             display: flex;
             gap: 20px;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
+            align-items: flex-start;
         }
 
-        .sidebar-left {
+        .sidebar-left, .sidebar-right {
             width: 250px;
             background: linear-gradient(45deg, #f8f9fa, #e9ecef, #dee2e6, #ced4da);
             background-size: 400% 400%;
-            animation: gradientShift 8s ease-in-out infinite;
             padding: 20px;
             border-radius: 15px;
             box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-            height: fit-content;
+        }
+
+        .sidebar-left {
+            animation: gradientShift 8s ease-in-out infinite, slideLeft 1s cubic-bezier(.2,.8,.3,1) .4s both;
         }
 
         .sidebar-right {
-            width: 250px;
-            background: linear-gradient(-45deg, #f8f9fa, #e9ecef, #dee2e6, #ced4da);
-            background-size: 400% 400%;
-            animation: gradientShift 10s ease-in-out infinite reverse;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-            height: fit-content;
+            animation: gradientShift 10s ease-in-out infinite reverse, slideRight 1s cubic-bezier(.2,.8,.3,1) .4s both;
         }
 
         @keyframes gradientShift {
@@ -84,21 +199,44 @@
             100% { background-position: 0% 50%; }
         }
 
+        @keyframes slideLeft {
+            from { opacity: 0; transform: translateX(-80px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(80px); }
+            to { opacity: 1; transform: none; }
+        }
+
         .main-content {
             flex: 1;
             background: rgba(255, 255, 255, 0.9);
             padding: 30px;
             border-radius: 15px;
             box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            animation: riseUp 1s ease .6s both;
         }
 
+        @keyframes riseUp {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        /* ===== КУТИИ С ИНФОРМАЦИЯ ===== */
         .info-box {
             background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
             border: 2px solid #0891b2;
             border-radius: 12px;
             padding: 20px;
-            margin: 20px 0;
+            margin: 0 0 20px;
             box-shadow: 0 4px 15px rgba(8, 145, 178, 0.1);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .info-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(8, 145, 178, 0.3);
         }
 
         .info-box h3 {
@@ -114,52 +252,75 @@
             padding: 20px;
             margin: 20px 0;
             box-shadow: 0 4px 15px rgba(245, 158, 11, 0.1);
+            transition: transform .3s ease, box-shadow .3s ease;
         }
 
-        .star-types h3 {
-            color: #f59e0b;
-            margin-top: 0;
+        .star-types:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
         }
 
-        .constellation-item {
-            background: rgba(255, 255, 255, 0.7);
-            border-radius: 12px;
-            padding: 15px;
-            margin: 15px 0;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        .star-types h3 { color: #f59e0b; margin-top: 0; }
+
+        /* ===== ЦВЕТОВЕ НА ЗВЕЗДИТЕ ===== */
+        .temp-bar {
+            height: 10px;
+            border-radius: 5px;
+            margin-top: 12px;
+            background: linear-gradient(90deg, #60a5fa, #e0f2fe, #fef9c3, #fde047, #fb923c, #ef4444);
+            background-size: 200% 100%;
+            animation: tempFlow 4s linear infinite;
         }
 
-        .constellation-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        @keyframes tempFlow {
+            from { background-position: 0% 0; }
+            to { background-position: 200% 0; }
         }
 
-        .constellation-item h4 {
-            color: #4f46e5;
-            margin: 10px 0;
-            font-size: 1.2em;
-        }
+        /* ===== СВРЪХНОВА ===== */
+        .supernova-section { text-align: center; margin: 20px 0; }
 
-        .constellation-item img {
-            border-radius: 8px;
-            margin-bottom: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
-
-        .test-section {
-            background: linear-gradient(135deg, #fef7ff, #f3e8ff);
+        .supernova-section img {
             border-radius: 15px;
-            padding: 25px;
-            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(255,140,0,.5);
+            animation: explode 2.5s ease-in-out infinite;
+            transition: transform 0.3s ease;
         }
 
-        .test-section h1 {
+        @keyframes explode {
+            0%, 100% { box-shadow: 0 0 15px 2px rgba(255,140,0,.4); transform: scale(1); }
+            50% { box-shadow: 0 0 40px 12px rgba(255,80,0,.75); transform: scale(1.04); }
+        }
+
+        /* ===== СЛЪНЦЕ GIF ===== */
+        .sun-gif {
+            display: block;
+            margin: 0 auto 20px;
+            max-width: 128px;
+            animation: floaty 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(253,224,71,.8));
+        }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-14px) rotate(3deg); }
+        }
+
+        /* ===== ТЕСТ ===== */
+        .main-content h1 {
             color: #7c3aed;
             text-align: center;
-            margin-bottom: 30px;
+            margin: 0 0 20px;
             font-size: 2em;
+            background: linear-gradient(90deg, #7c3aed, #ec4899, #f59e0b, #7c3aed);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 6s linear infinite;
         }
+
+        @keyframes textShine { to { background-position: 300% 0; } }
 
         .question {
             background: white;
@@ -167,58 +328,78 @@
             padding: 20px;
             margin: 15px 0;
             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            transition: transform 0.2s ease;
+            border-left: 5px solid transparent;
+            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
         }
 
         .question:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 10px 25px rgba(124,58,237,.2);
+            border-left-color: #7c3aed;
         }
 
-        .question b {
-            color: #7c3aed;
-            font-size: 1.1em;
-        }
+        .question b { color: #7c3aed; font-size: 1.1em; }
 
         .answer-option {
             margin: 8px 0;
-            padding: 5px 0;
+            padding: 6px 12px;
             color: #4b5563;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background .25s ease, transform .25s ease, color .25s ease;
         }
 
-        .footer-links {
-            text-align: center;
-            margin: 30px 0;
-            padding: 20px;
-            background: rgba(238, 238, 238, 0.8);
-            border-radius: 10px;
+        .answer-option:hover {
+            background: #ede9fe;
+            transform: translateX(10px);
+            color: #4c1d95;
         }
 
-        .footer-links a {
-            color: #4f46e5;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: 500;
-            transition: color 0.3s ease;
+        .answer-option.selected {
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
+            color: #fff;
+            animation: pop .4s ease;
         }
 
-        .footer-links a:hover {
-            color: #7c3aed;
-            text-decoration: underline;
+        @keyframes pop {
+            0% { transform: scale(.95); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
         }
 
-        .supernova-section {
-            text-align: center;
-            margin: 20px 0;
+        /* ===== СЪЗВЕЗДИЯ ===== */
+        .sidebar-right h5, .sidebar-right h2 { animation: titleIn 1s ease .8s both; }
+
+        .constellation-item {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .supernova-section img {
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease;
+        .constellation-item:hover {
+            transform: translateY(-6px) rotate(-1deg);
+            box-shadow: 0 10px 25px rgba(79,70,229,.35);
         }
 
-        .supernova-section img:hover {
-            transform: scale(1.05);
+        .constellation-item h4 { color: #4f46e5; margin: 10px 0; font-size: 1.2em; }
+
+        .constellation-item img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform .6s ease, filter .6s ease;
+        }
+
+        .constellation-item:hover img {
+            transform: scale(1.08);
+            filter: brightness(1.15) saturate(1.2);
         }
 
         .proxima-info {
@@ -228,26 +409,57 @@
             padding: 15px;
             margin: 10px 0;
             color: #065f46;
+            animation: proximaGlow 2.5s ease-in-out infinite;
         }
 
+        @keyframes proximaGlow {
+            0%, 100% { box-shadow: 0 0 0 rgba(16,185,129,0); }
+            50% { box-shadow: 0 0 18px rgba(16,185,129,.7); }
+        }
+
+        /* ===== ПОЯВЯВАНЕ ПРИ СКРОЛ ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.visible { opacity: 1; transform: none; }
+
+        /* ===== ДОЛНИ ВРЪЗКИ ===== */
+        .footer-links {
+            text-align: center;
+            margin: 30px auto;
+            max-width: 1160px;
+            padding: 20px;
+            background: rgba(238, 238, 238, 0.8);
+            border-radius: 10px;
+        }
+
+        .footer-links a { margin: 0 15px; }
+
         @media (max-width: 768px) {
-            .main-container {
-                flex-direction: column;
+            .main-container { flex-direction: column; }
+            .sidebar-left, .sidebar-right { width: auto; box-sizing: border-box; align-self: stretch; }
+            .header h1 { font-size: 2em; }
+            .header-sun { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
             }
-            
-            .sidebar-left, .sidebar-right {
-                width: 100%;
-                margin-bottom: 20px;
-            }
-            
-            .header h1 {
-                font-size: 2em;
-            }
+            .reveal { opacity: 1; transform: none; }
         }
     </style>
 </head>
 <body>
-    <div class="header">
+    <div class="header" id="sky">
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="header-sun"></div>
         <h1>Слънце и звезди</h1>
     </div>
 
@@ -259,107 +471,115 @@
     <div class="main-container">
         <div class="sidebar-left">
             <div class="info-box">
-                <h3>Нашата звезда - Слънцето:</h3>
-                <p>Огромно огнено кълбо от нажежени газове (водород и хелий). Това състояние се нарича плазма. Радиусът на Слънцето е 109 пъти по-голям от радиуса на Земята.</p>
-                
-                <p>Ядрото на Слънцето има температура 16 000 000 K и в него протича ядрен синтез, при който водородни ядра се сливат, превръщат се в хелиеви и се освобождава енергия.</p>
-                
-                <p>Над ядрото се намира <strong>ФОТОСФЕРАТА</strong> (видимата повърхност на Слънцето с температура 5 500°C = 5773 K). Над фотосферата е слънчевата корона и тя се разпростира на милиони километри.</p>
+                <h3>Нашата звезда - Слънцето</h3>
+                <p>Слънцето е огромно кълбо от нажежени газове – предимно водород и хелий. 
+При изключително високата температура веществото се намира в състояние, наречено плазма.
+Радиусът на Слънцето е около 109 пъти по-голям от радиуса на Земята.</p>
+<p><b>ЯДРО НА СЛЪНЦЕТО</b></p>
+    В ядрото на Слънцето температурата достига около 15 000 000 K. <a href="zad63.html"> К(Келвин)</a> </p>
+<p> <small><b>Келвин </b> е основната мерна единица за температура. Например 0 К се равняват</br> на – 273,16 <sup>о</sup> С</small></p>
+<p> Там протича ядрен синтез, при който водородни ядра се сливат и образуват хелиеви ядра. При този процес се освобождава огромно количество енергия.</p>
+
+    <p>Над вътрешните слоеве на Слънцето се намира <b>ФОТОСФЕРАТА </b>– видимата му повърхност. 
+Температурата ѝ е около 5500°C (5773 K).
+    <p>Над фотосферата се намира <b>СЛЪНЧЕВАТА АТМОСФЕРА</b>, която включва хромосферата и короната.
+<b> СЛЪНЧЕВАТА КОРОНА</b> се простира на милиони километри в космическото пространство.</p>
+
+
             </div>
 
             <div class="star-types">
                 <h3>Други звезди</h3>
                 <p><strong>Според размера:</strong> Свръхгиганти, гиганти, джуджета</p>
                 <p><strong>Според цвета (температурата):</strong> Сини, синкавобели, бели, жълтобели, жълти, оранжеви и червени.</p>
-                <p><strong>Най-горещи</strong> са сините (50 000 К), а <strong>най-студени</strong> - червените (3000К)</p>
+
+ <img src="10002.jpg" alt="." width="194" height="392">
+
+                <p><strong>Най-горещи</strong> са сините </br>(50 000 К), а <strong>най-студени</strong> - червените (3000К)</p>
                 <p>Видими за човешкото око са звездите с температура от 3 000 К до 25 000 К</p>
+                <div class="temp-bar"></div>
             </div>
 
-            <div class="supernova-section">
-                <img src="136[1].jpg" alt="Свръхнова звезда" width="194" height="192">
-                <h4>Свръхнова звезда</h4>
-            </div>
+           
         </div>
-<div class="test-section">
-                
-                <div class="question">
-        
-<body>
 
-  <!-- Увери се, че GIF файлът се намира в същата папка -->
-  <img src="sun-18283_128.gif" alt="Слънце" class="sun-gif">
+        <div class="main-content">
+            <img src="sun-18283_128.gif" alt="Слънце" class="sun-gif">
 
-</body>
-<div class="main-content"> <h1>Тест №27</h1>
-            
-                    <p><b>Зад.1. Какъв е цветът на Нашата звезда?</b></p>
-                    <div class="answer-option">а) син;</div>
-                    <div class="answer-option">б) червен;</div>
-                    <div class="answer-option">в) оранжев;</div>
-                    <div class="answer-option">г) жълт.</div>
-                </div>
+            <h1>Тест №27</h1>
 
-                <div class="question">
-                    <p><b>Зад.2. Кои небесни тела наричаме звезди?</b></p>
-                    <div class="answer-option">а) които светят на нощното небе;</div>
-                    <div class="answer-option">б) които имат големи размери;</div>
-                    <div class="answer-option">в) които излъчват собствена светлина.</div>
-                </div>
-
-                <div class="question">
-                    <p><b>Зад.3. Какъв е източникът на енергия в Слънцето и звездите?</b></p>
-                    <div class="answer-option">а) делене на ядра;</div>
-                    <div class="answer-option">б) естествена радиоактивност;</div>
-                    <div class="answer-option">в) сливане на ядра.</div>
-                </div>
-
-                <div class="question">
-                    <p><b>Зад.4. Какво представлява светлинната година?</b></p>
-                    <div class="answer-option">а) физично явление;</div>
-                    <div class="answer-option">б) мерна единица за време;</div>
-                    <div class="answer-option">в) мерна единица за разстояние;</div>
-                    <div class="answer-option">г) физична величина.</div>
-                </div>
-
-                <div class="question">
-                    <p><b>Зад.5. Какво се нарича фотосфера?</b></p>
-                    <div class="answer-option">а) недрата на звезда;</div>
-                    <div class="answer-option">б) видимата повърхност на Слънцето;</div>
-                    <div class="answer-option">в) най-горният слой на Слънцето.</div>
-                </div>
-
-                <div class="question">
-                    <p><b>Зад.6. Плътността на веществото в ядрото на Слънцето е 150 kg/cm³. Ако се напълни съд с вместимост един литър, колко ще тежи?</b></p>
-                </div>
-
-                <div class="question">
-                    <p><b>Зад.7. Когато Слънцето се превърне в бяло джудже (това е етап от еволюцията на звездата) неговата плътност ще бъде 1000 kg/cm³. Колко би тежал съд с вместимост един литър, ако е напълнен с това вещество?</b></p>
-                </div>
+            <div class="question reveal">
+                <p><b>Зад.1. Какъв е цветът на нашата звезда – Слънцето?</b></p>
+                <div class="answer-option">а) син;</div>
+                <div class="answer-option">б) червен;</div>
+                <div class="answer-option">в) оранжев;</div>
+                <div class="answer-option">г) жълт.</div>
             </div>
+
+            <div class="question reveal">
+                <p><b>Зад.2. Кои небесни тела наричаме звезди?</b></p>
+                <div class="answer-option">а) тези, които светят на нощното небе;</div>
+                <div class="answer-option">б) тези,  които имат големи размери;</div>
+                <div class="answer-option">в) тези,  които излъчват собствена светлина.</div>
+            </div>
+
+            <div class="question reveal">
+                <p><b>Зад.3. Какъв е източникът на енергия в Слънцето и звездите?</b></p>
+                <div class="answer-option">а) делене на атомни ядра;</div>
+                <div class="answer-option">б) естествена радиоактивност;</div>
+                <div class="answer-option">в) сливане на атомни ядра.</div>
+            </div>
+
+            <div class="question reveal">
+                <p><b>Зад.4. Какво представлява светлинната година?</b></p>
+                <div class="answer-option">а) физично явление;</div>
+                <div class="answer-option">б) мерна единица за време;</div>
+                <div class="answer-option">в) мерна единица за разстояние;</div>
+                <div class="answer-option">г) физична величина.</div>
+            </div>
+
+            <div class="question reveal">
+                <p><b>Зад.5. Какво се нарича фотосфера?</b></p>
+                <div class="answer-option">а) вътрешността на звезда;</div>
+                <div class="answer-option">б) видимата повърхност на Слънцето;</div>
+                <div class="answer-option">в) най-горният слой на Слънцето.</div>
+            </div>
+
+            <div class="question reveal">
+                <p><b>Зад.6. Плътността на веществото в ядрото на Слънцето е 150 g/cm³. 
+Ако се напълни съд с вместимост един литър с това вещество,  каква ще бъде масата му?</b></p>
+            </div>
+
+            <div class="question reveal">
+                <p><b>Зад.7. Когато Слънцето се превърне в бяло джудже 
+(етап от еволюцията му) неговата плътност ще бъде 1000 kg/cm³.
+ Каква ще бэде масата на съд  с вместимост един литър, ако е напълнен с това вещество?</b></p>
+            </div>
+  <div class="question reveal">
+<p><b>Зад. 8. Коя звезда се намира най-близо до Слънцето?</b></p>
+<div class="answer-option">а) Сириус;</div>
+<div class="answer-option">б) Проксима Кентавър;</div>
+<div class="answer-option">в) Бетелгейзе;</div>
+<div class="answer-option">г) Полярната звезда.</div>
+</div>
         </div>
 
         <div class="sidebar-right">
-            <h5  style="text-align: center; color: #4f46e5; margin-bottom: 25px;">Ден и нощ </h5>
-<body>
+            <h5 style="text-align: center; color: #4f46e5; margin-bottom: 25px;">Ден и нощ</h5>
+            <img src="85.gif" alt="." class="sun-gif">
+            <h2 style="text-align: center; color: #4f46e5; margin-bottom: 25px;">Съзвездията</h2>
 
-  <!-- Увери се, че GIF файлът се намира в същата папка -->
-  <img src="85.gif" alt="." class="sun-gif">
-
-</body>
- <h2 style="text-align: center; color: #4f46e5; margin-bottom: 25px;">Съзвездията</h2>
-           
-
-            <div class="constellation-item">
+            <div class="constellation-item reveal">
                 <img src="455[1].jpg" alt="Орел" width="230" height="230">
                 <h4>Орел</h4>
             </div>
 
-            <div class="constellation-item">
+            <div class="constellation-item reveal">
                 <img src="132[1].jpg" alt="Рак" width="230" height="230">
                 <h4>Рак</h4>
             </div>
 
-            <div class="constellation-item">
+            <div class="constellation-item reveal">
                 <img src="144[1].jpg" alt="Центавър" width="230" height="230">
                 <h4>Центавър</h4>
                 <div class="proxima-info">
@@ -367,24 +587,79 @@
                 </div>
             </div>
 
-            <div class="constellation-item">
+            <div class="constellation-item reveal">
                 <h4>Орион</h4>
                 <img src="420[1].jpg" alt="Орион" width="230" height="230">
                 <p style="font-size: 0.9em; color: #6b7280;">Звездна карта на съзвездието Орион</p>
-
-
-        
             </div>
+ <div class="supernova-section">
+                <img src="136[1].jpg" alt="Свръхнова звезда" width="194" height="192">
+                <h4>Свръхнова звезда</h4>
+
+ е мощна звездна експлозия, която бележи края на жизнения цикъл на някои звезди. 
+При този взрив звездата изхвърля огромно количество енергия и за кратко може да засвети по-ярко от цялата галактика, 
+в която се намира, преди да избледнее в рамките на няколко седмици или месеци.
+            </div>
+
         </div>
     </div>
 
     <div class="footer-links">
         <a href="zad63.html">Справочник</a> |
         <a href="zad62.html">Начална страница</a> |
-        <a href="zad41.html">Предишен урок</a> |
+        <a href="zad41.html">Предишен</a> |
         <a href="zad51.html">Упътване</a> |
         <a href="zad68.html">Ключ</a> |
-        <a href="zad43.html">Следващ урок</a>
+        <a href="zad43.html">Следващ</a>
     </div>
+
+    <script>
+        // Мигащи звезди в заглавието
+        (function () {
+            var sky = document.getElementById('sky');
+            for (var i = 0; i < 70; i++) {
+                var s = document.createElement('span');
+                s.className = 'star';
+                var size = Math.random() * 2.5 + 1;
+                s.style.width = s.style.height = size + 'px';
+                s.style.left = Math.random() * 100 + '%';
+                s.style.top = Math.random() * 100 + '%';
+                s.style.setProperty('--d', (Math.random() * 3 + 2) + 's');
+                s.style.setProperty('--delay', (Math.random() * 4) + 's');
+                sky.appendChild(s);
+            }
+        })();
+
+        // Плавно появяване при скролиране
+        (function () {
+            var items = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) {
+                items.forEach(function (el) { el.classList.add('visible'); });
+                return;
+            }
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                        io.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            items.forEach(function (el, i) {
+                el.style.transitionDelay = (i % 3) * 0.12 + 's';
+                io.observe(el);
+            });
+        })();
+
+        // Избор на отговор с анимация
+        document.querySelectorAll('.question').forEach(function (q) {
+            q.querySelectorAll('.answer-option').forEach(function (opt) {
+                opt.addEventListener('click', function () {
+                    q.querySelectorAll('.answer-option').forEach(function (o) { o.classList.remove('selected'); });
+                    opt.classList.add('selected');
+                });
+            });
+        });
+    </script>
 </body>
 </html>
